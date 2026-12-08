@@ -25,6 +25,12 @@ class Film
             ':release_year' => $release_year,
             ':duration_minutes' => $duration_minutes,
             ':rating' => $rating,
-        ]);
+               ]);
+    }
+
+    public function getAll()
+    {
+        $stmt = $this->pdo->query("SELECT * FROM films ORDER BY id");
+        return $stmt->fetchAll();
     }
 }
